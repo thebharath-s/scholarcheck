@@ -45,7 +45,19 @@ Each result includes a status, reasons, benefit information, verification date, 
 </p>
 
 <p align="center">
+  <img src="screenshots/Screenshot%202026-12-20%20at%205.21.16%E2%80%AFPM.png" alt="Eligible scholarship result cards with benefit and rule details" width="100%">
+</p>
+
+<p align="center">
   <img src="screenshots/Screenshot%202026-12-20%20at%205.21.29%E2%80%AFPM.png" alt="Not eligible results with passed and failed rule explanations" width="100%">
+</p>
+
+<p align="center">
+  <img src="screenshots/Screenshot%202026-12-20%20at%205.21.37%E2%80%AFPM.png" alt="Additional not eligible scholarship results and rule explanations" width="100%">
+</p>
+
+<p align="center">
+  <img src="screenshots/Screenshot%202026-12-20%20at%205.22.02%E2%80%AFPM.png" alt="Administrator sign-in screen" width="100%">
 </p>
 
 ### 🛠️ Scheme administration
@@ -57,7 +69,15 @@ Administrators can maintain schemes and edit their eligibility rules through the
 </p>
 
 <p align="center">
+  <img src="screenshots/Screenshot%202026-12-20%20at%205.22.50%E2%80%AFPM.png" alt="Administrator adding a scholarship scheme" width="100%">
+</p>
+
+<p align="center">
   <img src="screenshots/Screenshot%202026-12-20%20at%205.22.27%E2%80%AFPM.png" alt="Administrator editing scheme details and eligibility rules" width="100%">
+</p>
+
+<p align="center">
+  <img src="screenshots/Screenshot%202026-12-20%20at%205.23.19%E2%80%AFPM.png" alt="Administrator scheme list with active and inactive statuses" width="100%">
 </p>
 
 ## 🌟 Features
