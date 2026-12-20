@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1f5c46">
-    <meta name="csrf-token" content="{{ csrf_token }}">
     <title>{% block title %}ScholarCheck{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
@@ -12,13 +11,11 @@
     <header class="site-header">
         <a class="brand" href="{{ url_for('index') }}" aria-label="ScholarCheck home">
             <span class="brand-mark">SC</span>
-            <span>{{ ui.brand }}</span>
+            <span>ScholarCheck</span>
         </a>
         <nav aria-label="Primary navigation">
-            <a href="{{ url_for('index') }}">{{ ui.check }}</a>
-            <a href="{{ url_for('survey') }}">{{ ui.survey }}</a>
-            <a href="{{ url_for('admin_login') }}">{{ ui.admin }}</a>
-            <a href="{{ url_for('set_language', language='kn' if language == 'en' else 'en') }}">{{ 'English' if language == 'kn' else 'ಕನ್ನಡ' }}</a>
+            <a href="{{ url_for('index') }}">Eligibility check</a>
+            <a href="{{ url_for('admin_login') }}">Admin</a>
         </nav>
     </header>
 
@@ -34,7 +31,7 @@
     </main>
 
     <footer>
-        {{ ui.footer }}
+        Preliminary guidance only. Final eligibility is decided by the sanctioning authority.
     </footer>
     <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
 </body>

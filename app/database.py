@@ -31,9 +31,7 @@ def init_app(app):
                 source_link TEXT NOT NULL,
                 last_verified TEXT NOT NULL,
                 active INTEGER NOT NULL DEFAULT 1,
-                deadline TEXT,
-                verification_status TEXT NOT NULL DEFAULT 'pending',
-                verification_note TEXT NOT NULL DEFAULT ''
+                deadline TEXT
             );
 
             CREATE TABLE IF NOT EXISTS rules (
@@ -51,48 +49,7 @@ def init_app(app):
                 username TEXT UNIQUE NOT NULL,
                 password_hash TEXT NOT NULL
             );
-
-            CREATE TABLE IF NOT EXISTS rule_audit (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                scheme_id INTEGER NOT NULL,
-                rule_id INTEGER,
-                action TEXT NOT NULL,
-                before_value TEXT NOT NULL DEFAULT '',
-                after_value TEXT NOT NULL DEFAULT '',
-                changed_by TEXT NOT NULL,
-                changed_at TEXT NOT NULL,
-                FOREIGN KEY (scheme_id) REFERENCES schemes(id) ON DELETE CASCADE
-            );
-
-            CREATE TABLE IF NOT EXISTS verification_audit (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                scheme_id INTEGER NOT NULL,
-                status TEXT NOT NULL,
-                source_link TEXT NOT NULL,
-                note TEXT NOT NULL,
-                verified_by TEXT NOT NULL,
-                verified_at TEXT NOT NULL,
-                FOREIGN KEY (scheme_id) REFERENCES schemes(id) ON DELETE CASCADE
-            );
-
-            CREATE TABLE IF NOT EXISTS usability_responses (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                learn_source TEXT NOT NULL,
-                missed_deadline TEXT NOT NULL,
-                confusing_field TEXT NOT NULL,
-                device TEXT NOT NULL,
-                preferred_language TEXT NOT NULL,
-                preferred_features TEXT NOT NULL,
-                usability_rating INTEGER,
-                submitted_at TEXT NOT NULL
-            );
         """)
-
-        scheme_columns = {row[1]: row for row in db.execute("PRAGMA table_info(schemes)").fetchall()}
-        if "verification_status" not in scheme_columns:
-            db.execute("ALTER TABLE schemes ADD COLUMN verification_status TEXT NOT NULL DEFAULT 'pending'")
-        if "verification_note" not in scheme_columns:
-            db.execute("ALTER TABLE schemes ADD COLUMN verification_note TEXT NOT NULL DEFAULT ''")
 
         db.commit()
         seed_database(db)

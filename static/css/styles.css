@@ -103,19 +103,9 @@ footer { min-height: 68px; display: grid; place-items: center; padding: 16px 5vw
 .admin-actions { display: flex; align-items: center; gap: 12px; }
 .admin-actions form { display: inline; }
 .admin-form { display: grid; gap: 14px; padding: 24px; background: white; border: 1px solid var(--line); }
-.admin-form textarea, .survey-shell textarea { min-height: 84px; resize: vertical; padding: 10px 12px; border: 1px solid #bdc7bf; border-radius: 5px; }
+.admin-form textarea { min-height: 84px; resize: vertical; padding: 10px 12px; border: 1px solid #bdc7bf; border-radius: 5px; }
 .rule-editor { margin: 18px 0; padding: 24px; background: white; border: 1px solid var(--line); }
 .rule-row { display: grid; grid-template-columns: 150px 110px 140px 1fr 90px; gap: 12px; align-items: end; margin-top: 14px; }
-.audit-panel { padding: 24px; background: white; border: 1px solid var(--line); }
-.audit-panel p { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.audit-panel small { color: var(--muted); overflow-wrap: anywhere; }
-.survey-shell { max-width: 620px; }
-.survey-shell form { display: grid; gap: 16px; }
-.deadline-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0; padding: 10px 12px; background: #fbf7ea; }
-.deadline-row a { color: var(--green); font-weight: 800; white-space: nowrap; }
-.document-checklist { list-style: none; padding: 0; display: grid; gap: 6px; }
-.document-checklist label { display: flex; flex-direction: row; align-items: center; gap: 8px; font-weight: 600; }
-.document-checklist input { width: 18px; min-height: 18px; }
 
 @media (max-width: 760px) {
     .site-header { height: 64px; padding: 0 16px; }
@@ -140,5 +130,4 @@ footer { min-height: 68px; display: grid; place-items: center; padding: 16px 5vw
     .admin-row { grid-template-columns: 1fr 80px; }
     .admin-row form { grid-column: 2; }
     .rule-row { grid-template-columns: 1fr; }
-    .deadline-row { align-items: flex-start; flex-direction: column; }
 }

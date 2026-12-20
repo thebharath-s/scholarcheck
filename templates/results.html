@@ -31,12 +31,6 @@
         <p class="provider">{{ scheme.provider }}</p>
 
         <div class="benefit"><span>Benefit</span><strong>{{ scheme.benefit }}</strong></div>
-        {% if scheme.deadline %}
-        <div class="deadline-row">
-            <span>Application deadline: <strong>{{ scheme.deadline }}</strong></span>
-            <a href="{{ url_for('scheme_calendar', scheme_id=scheme.id) }}">Add reminder</a>
-        </div>
-        {% endif %}
 
         {% if result.passed or result.failed or result.unknown %}
         <div class="conditions">
@@ -48,10 +42,7 @@
 
         <details>
             <summary>Documents and official links</summary>
-            <p><strong>Documents checklist:</strong></p>
-            <ul class="document-checklist">
-                {% for document in scheme.documents.split(',') %}<li><label><input type="checkbox"> {{ document.strip() }}</label></li>{% endfor %}
-            </ul>
+            <p><strong>Documents:</strong> {{ scheme.documents }}</p>
             <div class="link-row">
                 <a href="{{ scheme.application_link }}" target="_blank" rel="noopener">Application portal</a>
                 <a href="{{ scheme.source_link }}" target="_blank" rel="noopener">Official source</a>

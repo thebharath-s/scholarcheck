@@ -7,13 +7,9 @@ A Flask-based Scholarship and Government Scheme Eligibility Checker based on the
 - Mobile-first eligibility form and criterion-wise results
 - SQLite rule database with five seeded schemes
 - Administrator editing for scheme metadata and rules
-- Rule and 2026–27 verification audit history
-- Student usability survey
-- Kannada/English interface switch
-- Deadline `.ics` reminders and printable document checklists
-- CSRF protection and production security headers
-- pytest suite and GitHub Actions CI
-- Gunicorn, Docker, and Render deployment configuration
+- Scheme activation and deactivation
+- Official source links and last-verified dates
+- pytest unit and route testing
 
 ## Setup
 

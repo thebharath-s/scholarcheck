@@ -1,7 +1,5 @@
 import os
-import secrets
-from flask import Flask, request, session, abort
-from werkzeug.middleware.proxy_fix import ProxyFix
+from flask import Flask, request
 
 
 def create_app(test_config=None):
@@ -18,22 +16,6 @@ def create_app(test_config=None):
 
     if test_config:
         app.config.update(test_config)
-
-    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
-
-    @app.before_request
-    def protect_forms():
-        if request.method == "POST" and not app.config.get("TESTING"):
-            session_token = session.get("csrf_token")
-            submitted_token = request.form.get("csrf_token") or request.headers.get("X-CSRF-Token")
-            if not session_token or not submitted_token or not secrets.compare_digest(session_token, submitted_token):
-                abort(403)
-
-    @app.context_processor
-    def add_csrf_token():
-        if "csrf_token" not in session:
-            session["csrf_token"] = secrets.token_hex(32)
-        return {"csrf_token": session["csrf_token"]}
 
     app.config.setdefault("SESSION_COOKIE_HTTPONLY", True)
     app.config.setdefault("SESSION_COOKIE_SAMESITE", "Lax")
