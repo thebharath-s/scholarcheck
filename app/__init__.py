@@ -1,9 +1,23 @@
 import os
 from flask import Flask, request
+from flask_wtf.csrf import CSRFProtect
 
 
 def create_app(test_config=None):
-    app = Flask(__name__)
+    is_testing = bool((test_config or {}).get("TESTING", False))
+    if os.getenv("FLASK_ENV") == "production" and not is_testing:
+        missing = [
+            name for name in ("SECRET_KEY", "ADMIN_PASSWORD")
+            if not os.getenv(name, "").strip()
+        ]
+        if missing:
+            required = " and ".join(missing)
+            raise RuntimeError(
+                f"FLASK_ENV=production requires {required} to be set in the environment."
+            )
+
+    instance_path = (test_config or {}).get("INSTANCE_PATH")
+    app = Flask(__name__, instance_path=instance_path) if instance_path else Flask(__name__)
     app.config.from_mapping(
         SECRET_KEY=os.getenv("SECRET_KEY", "development-only-key"),
         ADMIN_PASSWORD=os.getenv("ADMIN_PASSWORD", "admin123"),
@@ -12,6 +26,9 @@ def create_app(test_config=None):
 
     if test_config:
         app.config.update(test_config)
+
+    app.config.setdefault("WTF_CSRF_ENABLED", not app.config.get("TESTING", False))
+    CSRFProtect(app)
 
     app.config.setdefault("SESSION_COOKIE_HTTPONLY", True)
     app.config.setdefault("SESSION_COOKIE_SAMESITE", "Lax")

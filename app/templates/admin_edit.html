@@ -9,6 +9,7 @@
 
     <div class="detail-grid">
         <form class="admin-form" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <h2>Scheme details</h2>
             <label>Name<input name="name" value="{{ scheme.name }}" required></label>
             <label>Provider<input name="provider" value="{{ scheme.provider }}" required></label>
@@ -18,23 +19,45 @@
             <label>Official source<input name="source_link" type="url" value="{{ scheme.source_link }}" required></label>
             <label>Last verified<input name="last_verified" type="date" value="{{ scheme.last_verified }}" required></label>
             <label>Deadline<input name="deadline" type="date" value="{{ scheme.deadline or '' }}"></label>
+            <label>Exclusive group<input name="exclusive_group" value="{{ scheme.exclusive_group or '' }}" placeholder="Optional mutually exclusive group"></label>
             <button class="primary-button" type="submit">Save scheme</button>
         </form>
 
         <section class="rule-editor">
             <h2>Eligibility rules</h2>
+            <form class="rule-row" method="post" action="{{ url_for('add_rule', scheme_id=scheme.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label>Field
+                    <select name="field" required>
+                        {% for field in ['course_level','course_discipline','course_mode','admission_year','gender','category','has_disability','category_income','family_income','percentile_12','disability','domicile','girls_in_family','other_scholarship'] %}
+                        <option value="{{ field }}">{{ field }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Operator
+                    <select name="operator" required>
+                        {% for operator in ['eq','gt','gte','lt','lte','in','category_lte'] %}
+                        <option value="{{ operator }}">{{ operator }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Value<input name="value" required></label>
+                <label>Description<input name="description" required></label>
+                <button class="primary-button" type="submit">Add rule</button>
+            </form>
             {% for rule in rules %}
             <form class="rule-row" method="post" action="{{ url_for('edit_rule', rule_id=rule.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <label>Field
                     <select name="field">
-                        {% for field in ['course_level','course_mode','admission_year','gender','category','family_income','percentile_12','disability','domicile','girls_in_family','other_scholarship'] %}
+                        {% for field in ['course_level','course_discipline','course_mode','admission_year','gender','category','has_disability','category_income','family_income','percentile_12','disability','domicile','girls_in_family','other_scholarship'] %}
                         <option value="{{ field }}" {% if rule.field == field %}selected{% endif %}>{{ field }}</option>
                         {% endfor %}
                     </select>
                 </label>
                 <label>Operator
                     <select name="operator">
-                        {% for operator in ['eq','gt','gte','lt','lte','in'] %}
+                        {% for operator in ['eq','gt','gte','lt','lte','in','category_lte'] %}
                         <option value="{{ operator }}" {% if rule.operator == operator %}selected{% endif %}>{{ operator }}</option>
                         {% endfor %}
                     </select>
@@ -42,6 +65,10 @@
                 <label>Value<input name="value" value="{{ rule.value }}"></label>
                 <label>Description<input name="description" value="{{ rule.description }}" required></label>
                 <button class="text-button" type="submit">Save rule</button>
+            </form>
+            <form class="rule-row" method="post" action="{{ url_for('delete_rule', rule_id=rule.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="text-button" type="submit">Delete rule</button>
             </form>
             {% endfor %}
         </section>

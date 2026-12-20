@@ -24,6 +24,9 @@ def init_app(app):
         db = get_db()
         schema_path = Path(app.root_path).parent / "data" / "schema.sql"
         db.executescript(schema_path.read_text(encoding="utf-8"))
+        scheme_columns = {row[1] for row in db.execute("PRAGMA table_info(schemes)").fetchall()}
+        if "exclusive_group" not in scheme_columns:
+            db.execute("ALTER TABLE schemes ADD COLUMN exclusive_group TEXT")
         db.commit()
         seed_database(db)
 

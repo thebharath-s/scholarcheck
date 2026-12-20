@@ -1,6 +1,7 @@
 [
   {
     "name": "PM-USP Central Sector Scholarship",
+    "exclusive_group": "central_aicte_awards",
     "provider": "Ministry of Education",
     "benefit": "₹12,000 per year for first three years; ₹20,000 in year four and five",
     "documents": "Income certificate, Class XII marks, bank details, Aadhaar, admission proof",
@@ -17,6 +18,7 @@
   },
   {
     "name": "AICTE Pragati Scholarship",
+    "exclusive_group": "central_aicte_awards",
     "provider": "AICTE",
     "benefit": "₹50,000 per year",
     "documents": "Income certificate, Aadhaar, admission proof, caste/category certificate if applicable",
@@ -26,6 +28,7 @@
     "deadline": "2027-04-30",
     "rules": [
       {"field":"gender","operator":"eq","value":"female","description":"Student must be female"},
+      {"field":"girls_in_family","operator":"lte","value":"2","description":"Up to two girls in the family may avail the scheme"},
       {"field":"course_level","operator":"in","value":"degree,diploma","description":"Course must be a degree or diploma approved by AICTE"},
       {"field":"family_income","operator":"lt","value":"800000","description":"Annual family income must be below ₹8 lakh"},
       {"field":"admission_year","operator":"in","value":"first,second_lateral","description":"Applicable to first year or second year by lateral entry"}
@@ -33,6 +36,7 @@
   },
   {
     "name": "AICTE Saksham Scholarship",
+    "exclusive_group": "central_aicte_awards",
     "provider": "AICTE",
     "benefit": "₹50,000 per year",
     "documents": "Disability certificate, income certificate, Aadhaar, admission proof",
@@ -58,7 +62,7 @@
     "rules": [
       {"field":"domicile","operator":"eq","value":"karnataka","description":"Student must have Karnataka domicile"},
       {"field":"category","operator":"in","value":"SC,ST","description":"Social category must be SC or ST"},
-      {"field":"course_level","operator":"eq","value":"post_matric","description":"Course must be post-matric"},
+      {"field":"course_level","operator":"in","value":"degree,diploma,post_matric","description":"Course must be degree, diploma or post-matric"},
       {"field":"family_income","operator":"lte","value":"250000","description":"Annual family income must not exceed ₹2.5 lakh"}
     ]
   },
@@ -74,8 +78,8 @@
     "rules": [
       {"field":"domicile","operator":"eq","value":"karnataka","description":"Student must have Karnataka domicile"},
       {"field":"category","operator":"in","value":"1,2A,3A,3B","description":"Social category must be Karnataka OBC Category 1, 2A, 3A or 3B"},
-      {"field":"course_level","operator":"eq","value":"post_matric","description":"Course must be post-matric"},
-      {"field":"family_income","operator":"lte","value":"250000","description":"Annual family income must meet the category limit"}
+      {"field":"course_level","operator":"in","value":"degree,diploma,post_matric","description":"Course must be degree, diploma or post-matric"},
+      {"field":"category_income","operator":"category_lte","value":"1:250000,2A:100000,3A:100000,3B:100000","description":"Category-wise annual family income limit must be met"}
     ]
   }
 ]

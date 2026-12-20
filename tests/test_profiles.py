@@ -34,7 +34,7 @@ def test_profile_one_pragati_and_central_eligible(test_app):
         "gender": "female", "course_level": "degree", "course_mode": "regular",
         "admission_year": "first", "family_income": "300000", "percentile_12": "85",
         "category": "2A", "domicile": "karnataka", "disability": "0",
-        "other_scholarship": "no", "girls_in_family": "0",
+        "other_scholarship": "no", "girls_in_family": "2",
     }
     results = load_seeded_results(profile, test_app)
     assert results["AICTE Pragati Scholarship"] == "eligible"
@@ -63,6 +63,73 @@ def test_profile_three_saksham_eligible(test_app):
     }
     results = load_seeded_results(profile, test_app)
     assert results["AICTE Saksham Scholarship"] == "eligible"
+
+
+def test_karnataka_course_rules_accept_degree(test_app):
+    profile = {
+        "gender": "male", "course_level": "degree", "course_mode": "regular",
+        "admission_year": "first", "family_income": "200000", "percentile_12": "60",
+        "category": "SC", "domicile": "karnataka", "disability": "0",
+        "other_scholarship": "no", "girls_in_family": "0",
+    }
+    results = load_seeded_results(profile, test_app)
+    assert results["Karnataka SC/ST Post-Matric Scholarship"] == "eligible"
+
+
+def test_category_2a_income_200000_is_not_eligible(test_app):
+    profile = {
+        "gender": "female", "course_level": "degree", "course_mode": "regular",
+        "admission_year": "first", "family_income": "200000", "percentile_12": "60",
+        "category": "2A", "domicile": "karnataka", "disability": "0",
+        "other_scholarship": "no", "girls_in_family": "0",
+    }
+    results = load_seeded_results(profile, test_app)
+    assert results["Karnataka OBC Post-Matric Scholarship"] == "not eligible"
+
+
+def test_category_1_income_250000_is_eligible(test_app):
+    profile = {
+        "gender": "male", "course_level": "degree", "course_mode": "regular",
+        "admission_year": "first", "family_income": "250000", "percentile_12": "60",
+        "category": "1", "domicile": "karnataka", "disability": "0",
+        "other_scholarship": "no", "girls_in_family": "0",
+    }
+    results = load_seeded_results(profile, test_app)
+    assert results["Karnataka OBC Post-Matric Scholarship"] == "eligible"
+
+
+def test_pragati_rejects_more_than_two_girls(test_app):
+    profile = {
+        "gender": "female", "course_level": "degree", "course_mode": "regular",
+        "admission_year": "first", "family_income": "300000", "percentile_12": "85",
+        "category": "2A", "domicile": "karnataka", "disability": "0",
+        "other_scholarship": "no", "girls_in_family": "3",
+    }
+    results = load_seeded_results(profile, test_app)
+    assert results["AICTE Pragati Scholarship"] == "not eligible"
+
+
+def test_pragati_accepts_two_girls_including_student(test_app):
+    profile = {
+        "gender": "female", "course_level": "degree", "course_mode": "regular",
+        "admission_year": "first", "family_income": "300000", "percentile_12": "85",
+        "category": "2A", "domicile": "karnataka", "disability": "0",
+        "other_scholarship": "no", "girls_in_family": "2",
+    }
+    results = load_seeded_results(profile, test_app)
+    assert results["AICTE Pragati Scholarship"] == "eligible"
+
+
+def test_mutually_exclusive_eligible_group_is_reported(test_app):
+    profile = {
+        "gender": "female", "course_level": "degree", "course_mode": "regular",
+        "admission_year": "first", "family_income": "300000", "percentile_12": "85",
+        "category": "2A", "domicile": "karnataka", "disability": "45",
+        "other_scholarship": "no", "girls_in_family": "0",
+    }
+    results = load_seeded_results(profile, test_app)
+    assert results["PM-USP Central Sector Scholarship"] == "eligible"
+    assert results["AICTE Pragati Scholarship"] == "eligible"
 
 
 def test_profile_four_missing_income_is_not_rejection(test_app):

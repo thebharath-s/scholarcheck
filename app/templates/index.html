@@ -11,6 +11,7 @@
 
 <section class="form-shell">
     <form action="{{ url_for('check') }}" method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="section-heading">
             <span>01</span>
             <div>
@@ -28,6 +29,15 @@
                     {% endfor %}
                 </select>
                 {% if errors and errors.course_level %}<small class="field-error">{{ errors.course_level }}</small>{% endif %}
+            </label>
+
+            <label>Course discipline *
+                <select name="course_discipline" required>
+                    <option value="">Select discipline</option>
+                    <option value="engineering" {% if profile and profile.course_discipline == 'engineering' %}selected{% endif %}>Engineering</option>
+                    <option value="other" {% if profile and profile.course_discipline == 'other' %}selected{% endif %}>Other</option>
+                </select>
+                {% if errors and errors.course_discipline %}<small class="field-error">{{ errors.course_discipline }}</small>{% endif %}
             </label>
 
             <label>Course mode *
@@ -98,12 +108,23 @@
                 {% if errors and errors.percentile_12 %}<small class="field-error">{{ errors.percentile_12 }}</small>{% endif %}
             </label>
 
-            <label>Disability percentage
-                <input type="number" name="disability" min="0" max="100" step="1" value="{{ profile.disability if profile else '' }}" placeholder="0 if not applicable">
-                {% if errors and errors.disability %}<small class="field-error">{{ errors.disability }}</small>{% endif %}
+            <label>Do you have a disability? *
+                <select name="has_disability" required>
+                    <option value="">Select one</option>
+                    <option value="yes" {% if profile and profile.has_disability == 'yes' %}selected{% endif %}>Yes</option>
+                    <option value="no" {% if profile and profile.has_disability == 'no' %}selected{% endif %}>No</option>
+                </select>
+                {% if errors and errors.has_disability %}<small class="field-error">{{ errors.has_disability }}</small>{% endif %}
             </label>
 
-            <label>Girls in family already using this scheme
+            <div data-disability-field {% if not profile or profile.has_disability != 'yes' %}hidden{% endif %}>
+                <label>Disability percentage *
+                <input type="number" name="disability" min="0" max="100" step="1" value="{{ profile.disability if profile else '' }}" {% if not profile or profile.has_disability != 'yes' %}disabled{% else %}required{% endif %} placeholder="0 to 100">
+                {% if errors and errors.disability %}<small class="field-error">{{ errors.disability }}</small>{% endif %}
+                </label>
+            </div>
+
+            <label>Total girls in your family (including you) availing this scheme
                 <input type="number" name="girls_in_family" min="0" step="1" value="{{ profile.girls_in_family if profile else '' }}" placeholder="0">
                 {% if errors and errors.girls_in_family %}<small class="field-error">{{ errors.girls_in_family }}</small>{% endif %}
             </label>

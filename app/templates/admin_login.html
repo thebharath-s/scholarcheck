@@ -3,6 +3,7 @@
 {% block content %}
 <section class="auth-shell">
     <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <p class="eyebrow">Restricted area</p>
         <h1>Administrator login</h1>
         <label>Username

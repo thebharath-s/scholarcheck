@@ -9,18 +9,25 @@
     <a class="secondary-button" href="{{ url_for('index') }}">Edit profile</a>
 </section>
 
-<section class="result-summary" aria-label="Result summary">
-    {% set statuses = {'eligible': 'Eligible', 'more information needed': 'More information', 'not eligible': 'Not eligible'} %}
-    {% for status, label in statuses.items() %}
-    <div>
-        <strong>{{ results|selectattr('status', 'equalto', status)|list|length }}</strong>
-        <span>{{ label }}</span>
-    </div>
+{% if exclusive_warnings %}
+<section class="exclusive-warning" role="alert">
+    <strong>Mutually exclusive schemes:</strong>
+    {% for names in exclusive_warnings %}
+    {{ names|join(', ') }} may only allow one award. Verify which scheme you may accept.
     {% endfor %}
 </section>
+{% endif %}
 
-<section class="results-list">
-    {% for result in results %}
+{% set groups = [
+    ('eligible', 'Eligible'),
+    ('more information needed', 'More information needed'),
+    ('not eligible', 'Not eligible')
+] %}
+{% for status, heading in groups %}
+<section class="results-group {{ status|replace(' ', '-') }}">
+    <h2>{{ heading }} <span>{{ results|selectattr('status', 'equalto', status)|list|length }}</span></h2>
+    <div class="results-list">
+    {% for result in results if result.status == status %}
     {% set scheme = result.scheme %}
     <article class="result-card {{ result.status|replace(' ', '-') }}">
         <div class="status-line">
@@ -50,6 +57,10 @@
             </div>
         </details>
     </article>
+    {% else %}
+    <p>No schemes in this group.</p>
     {% endfor %}
+    </div>
 </section>
+{% endfor %}
 {% endblock %}

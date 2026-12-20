@@ -2,6 +2,25 @@
 {% block title %}Scheme administration{% endblock %}
 {% block content %}
 <section class="admin-page">
+    <details class="add-scheme">
+        <summary>Add scheme</summary>
+        <form class="admin-form" method="post" action="{{ url_for('add_scheme') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-grid">
+                <label>Name *<input name="name" required></label>
+                <label>Provider *<input name="provider" required></label>
+                <label>Benefit *<input name="benefit" required></label>
+                <label>Documents *<input name="documents" required></label>
+                <label>Application link *<input name="application_link" type="url" required></label>
+                <label>Official source *<input name="source_link" type="url" required></label>
+                <label>Last verified *<input name="last_verified" type="date" required></label>
+                <label>Deadline<input name="deadline" type="date"></label>
+                <label>Exclusive group<input name="exclusive_group" placeholder="Optional, for mutually exclusive schemes"></label>
+            </div>
+            <button class="primary-button" type="submit">Add scheme</button>
+        </form>
+    </details>
+
     <div class="admin-heading">
         <div>
             <p class="eyebrow">Administrator</p>
@@ -21,6 +40,7 @@
             <div class="admin-actions">
                 <a class="text-button" href="{{ url_for('edit_scheme', scheme_id=scheme.id) }}">Edit rules</a>
                 <form method="post" action="{{ url_for('toggle_scheme', scheme_id=scheme.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <button class="text-button" type="submit">{{ 'Deactivate' if scheme.active else 'Activate' }}</button>
                 </form>
             </div>

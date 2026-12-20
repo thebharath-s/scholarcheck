@@ -6,7 +6,11 @@ def evaluate_profile(profile, schemes, rules_by_scheme):
         unknown = []
         passed = []
 
-        for rule in rules_by_scheme.get(scheme["id"], []):
+        rules = rules_by_scheme.get(scheme["id"], [])
+        if not rules:
+            unknown.append("No eligibility rules are configured for this scheme.")
+
+        for rule in rules:
             outcome = evaluate_rule(profile, rule)
             if outcome == "fail":
                 failed.append(rule["description"])
@@ -39,6 +43,27 @@ def evaluate_rule(profile, rule):
     expected = rule["value"]
     actual = profile.get(field)
 
+    if operator == "category_lte":
+        category = str(profile.get("category", "")).strip()
+        income = profile.get("family_income")
+        limits = {}
+        try:
+            for entry in expected.split(","):
+                key, _, limit = entry.strip().partition(":")
+                if key and limit:
+                    limits[key.lower()] = float(limit)
+        except (AttributeError, TypeError, ValueError):
+            return "unknown"
+        if not category or income in (None, ""):
+            return "unknown"
+        category_limit = limits.get(category.lower())
+        if category_limit is None:
+            return "fail"
+        try:
+            return "pass" if float(income) <= category_limit else "fail"
+        except (TypeError, ValueError):
+            return "unknown"
+
     if actual is None or actual == "":
         return "unknown"
 
@@ -68,4 +93,21 @@ def evaluate_rule(profile, rule):
 
 def sort_results(results):
     rank = {"eligible": 0, "more information needed": 1, "not eligible": 2}
-    return sorted(results, key=lambda item: (rank[item["status"]], item["scheme"]["name"]))
+
+    def key(item):
+        if item["status"] != "eligible":
+            return (rank[item["status"]], "", 0, str(item["scheme"]["name"]))
+
+        scheme = item["scheme"]
+        deadline = str(scheme["deadline"] or "9999-12-31")
+
+        import re
+        benefit_text = str(scheme["benefit"])
+        amounts = [
+            int(value.replace(",", ""))
+            for value in re.findall(r"(?:₹|Rs\.?\s*)([\d,]+)", benefit_text)
+        ]
+        benefit_amount = max(amounts, default=0)
+        return (0, deadline, -benefit_amount, str(scheme["name"]))
+
+    return sorted(results, key=key)

@@ -8,7 +8,8 @@ CREATE TABLE IF NOT EXISTS schemes (
     source_link TEXT NOT NULL,
     last_verified TEXT NOT NULL,
     active INTEGER NOT NULL DEFAULT 1,
-    deadline TEXT
+    deadline TEXT,
+    exclusive_group TEXT
 );
 
 CREATE TABLE IF NOT EXISTS rules (
@@ -19,6 +20,18 @@ CREATE TABLE IF NOT EXISTS rules (
     value TEXT NOT NULL,
     description TEXT NOT NULL,
     FOREIGN KEY (scheme_id) REFERENCES schemes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS change_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    admin TEXT NOT NULL,
+    scheme_id INTEGER,
+    rule_id INTEGER,
+    old_value TEXT NOT NULL DEFAULT '',
+    new_value TEXT NOT NULL DEFAULT '',
+    timestamp TEXT NOT NULL,
+    FOREIGN KEY (scheme_id) REFERENCES schemes(id) ON DELETE SET NULL,
+    FOREIGN KEY (rule_id) REFERENCES rules(id) ON DELETE SET NULL
 );
 
 CREATE TABLE IF NOT EXISTS admins (
