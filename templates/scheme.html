@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ scheme.name }}{% endblock %}
+{% block content %}
+<section class="detail-page">
+    <a class="back-link" href="{{ url_for('index') }}">← Back to eligibility check</a>
+    <p class="eyebrow">Scheme details</p>
+    <h1>{{ scheme.name }}</h1>
+    <p class="provider">{{ scheme.provider }}</p>
+
+    <div class="detail-grid">
+        <article>
+            <h2>Stored rules</h2>
+            {% for rule in rules %}
+            <p>{{ rule.description }}</p>
+            {% endfor %}
+        </article>
+        <article>
+            <h2>Benefit and documents</h2>
+            <p><strong>Benefit:</strong> {{ scheme.benefit }}</p>
+            <p><strong>Documents:</strong> {{ scheme.documents }}</p>
+            <p><strong>Last verified:</strong> {{ scheme.last_verified }}</p>
+            <a class="primary-button compact" href="{{ scheme.application_link }}" target="_blank" rel="noopener">Open application portal</a>
+        </article>
+    </div>
+</section>
+{% endblock %}

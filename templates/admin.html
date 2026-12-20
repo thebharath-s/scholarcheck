@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Scheme administration{% endblock %}
+{% block content %}
+<section class="admin-page">
+    <div class="admin-heading">
+        <div>
+            <p class="eyebrow">Administrator</p>
+            <h1>Scheme maintenance</h1>
+        </div>
+        <a class="secondary-button" href="{{ url_for('admin_logout') }}">Sign out</a>
+    </div>
+
+    <div class="admin-table" role="table" aria-label="Scheme status">
+        {% for scheme in schemes %}
+        <div class="admin-row" role="row">
+            <div>
+                <strong>{{ scheme.name }}</strong>
+                <span>Verified {{ scheme.last_verified }}</span>
+            </div>
+            <span class="state {{ 'active' if scheme.active else 'inactive' }}">{{ 'Active' if scheme.active else 'Inactive' }}</span>
+            <div class="admin-actions">
+                <a class="text-button" href="{{ url_for('edit_scheme', scheme_id=scheme.id) }}">Edit rules</a>
+                <form method="post" action="{{ url_for('toggle_scheme', scheme_id=scheme.id) }}">
+                    <button class="text-button" type="submit">{{ 'Deactivate' if scheme.active else 'Activate' }}</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

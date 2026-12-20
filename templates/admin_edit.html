@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ scheme.name }}{% endblock %}
+{% block content %}
+<section class="admin-page">
+    <a class="back-link" href="{{ url_for('admin_dashboard') }}">← Back to scheme administration</a>
+    <div class="admin-heading">
+        <div><p class="eyebrow">Rule administration</p><h1>{{ scheme.name }}</h1></div>
+    </div>
+
+    <div class="detail-grid">
+        <form class="admin-form" method="post">
+            <h2>Scheme details</h2>
+            <label>Name<input name="name" value="{{ scheme.name }}" required></label>
+            <label>Provider<input name="provider" value="{{ scheme.provider }}" required></label>
+            <label>Benefit<textarea name="benefit" required>{{ scheme.benefit }}</textarea></label>
+            <label>Documents<textarea name="documents" required>{{ scheme.documents }}</textarea></label>
+            <label>Application link<input name="application_link" type="url" value="{{ scheme.application_link }}" required></label>
+            <label>Official source<input name="source_link" type="url" value="{{ scheme.source_link }}" required></label>
+            <label>Last verified<input name="last_verified" type="date" value="{{ scheme.last_verified }}" required></label>
+            <label>Deadline<input name="deadline" type="date" value="{{ scheme.deadline or '' }}"></label>
+            <button class="primary-button" type="submit">Save scheme</button>
+        </form>
+
+        <form class="admin-form" method="post" action="{{ url_for('verify_scheme', scheme_id=scheme.id) }}">
+            <h2>2026–27 verification</h2>
+            <label>Status
+                <select name="status">
+                    <option value="pending" {% if scheme.verification_status == 'pending' %}selected{% endif %}>Pending</option>
+                    <option value="needs_review" {% if scheme.verification_status == 'needs_review' %}selected{% endif %}>Needs review</option>
+                    <option value="verified" {% if scheme.verification_status == 'verified' %}selected{% endif %}>Verified</option>
+                </select>
+            </label>
+            <label>Official source link<input name="source_link" type="url" value="{{ scheme.source_link }}" required></label>
+            <label>Verification note<textarea name="note">{{ scheme.verification_note }}</textarea></label>
+            <button class="secondary-button" type="submit">Record verification</button>
+        </form>
+    </div>
+
+    <section class="rule-editor">
+        <h2>Eligibility rules</h2>
+        {% for rule in rules %}
+        <form class="rule-row" method="post" action="{{ url_for('edit_rule', rule_id=rule.id) }}">
+            <label>Field
+                <select name="field">
+                    {% for field in ['course_level','course_mode','admission_year','gender','category','family_income','percentile_12','disability','domicile','girls_in_family','other_scholarship'] %}
+                    <option value="{{ field }}" {% if rule.field == field %}selected{% endif %}>{{ field }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Operator
+                <select name="operator">
+                    {% for operator in ['eq','gt','gte','lt','lte','in'] %}
+                    <option value="{{ operator }}" {% if rule.operator == operator %}selected{% endif %}>{{ operator }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Value<input name="value" value="{{ rule.value }}"></label>
+            <label>Description<input name="description" value="{{ rule.description }}" required></label>
+            <button class="text-button" type="submit">Save rule</button>
+        </form>
+        {% endfor %}
+    </section>
+
+    <div class="detail-grid">
+        <section class="audit-panel">
+            <h2>Rule audit history</h2>
+            {% for item in audit %}
+            <p><strong>{{ item.action }}</strong> — {{ item.changed_at }}<br><small>{{ item.before_value }} → {{ item.after_value }}</small></p>
+            {% else %}<p>No rule changes recorded.</p>{% endfor %}
+        </section>
+        <section class="audit-panel">
+            <h2>Verification history</h2>
+            {% for item in verification %}
+            <p><strong>{{ item.status }}</strong> — {{ item.verified_at }}<br><small>{{ item.note }}</small></p>
+            {% else %}<p>No verification recorded.</p>{% endfor %}
+        </section>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Your eligibility results{% endblock %}
+{% block content %}
+<section class="results-header">
+    <div>
+        <p class="eyebrow">Eligibility report</p>
+        <h1>{{ results|selectattr('status', 'equalto', 'eligible')|list|length }} schemes may be eligible</h1>
+    </div>
+    <a class="secondary-button" href="{{ url_for('index') }}">Edit profile</a>
+</section>
+
+<section class="result-summary" aria-label="Result summary">
+    {% set statuses = {'eligible': 'Eligible', 'more information needed': 'More information', 'not eligible': 'Not eligible'} %}
+    {% for status, label in statuses.items() %}
+    <div>
+        <strong>{{ results|selectattr('status', 'equalto', status)|list|length }}</strong>
+        <span>{{ label }}</span>
+    </div>
+    {% endfor %}
+</section>
+
+<section class="results-list">
+    {% for result in results %}
+    {% set scheme = result.scheme %}
+    <article class="result-card {{ result.status|replace(' ', '-') }}">
+        <div class="status-line">
+            <span class="status-badge {{ result.status|replace(' ', '-') }}">{{ result.status|title }}</span>
+            <span>Verified {{ scheme.last_verified }}</span>
+        </div>
+        <h2>{{ scheme.name }}</h2>
+        <p class="provider">{{ scheme.provider }}</p>
+
+        <div class="benefit"><span>Benefit</span><strong>{{ scheme.benefit }}</strong></div>
+        {% if scheme.deadline %}
+        <div class="deadline-row">
+            <span>Application deadline: <strong>{{ scheme.deadline }}</strong></span>
+            <a href="{{ url_for('scheme_calendar', scheme_id=scheme.id) }}">Add reminder</a>
+        </div>
+        {% endif %}
+
+        {% if result.passed or result.failed or result.unknown %}
+        <div class="conditions">
+            {% for reason in result.passed %}<p class="reason pass"><span>✓</span>{{ reason }}</p>{% endfor %}
+            {% for reason in result.failed %}<p class="reason fail"><span>×</span>{{ reason }}</p>{% endfor %}
+            {% for reason in result.unknown %}<p class="reason unknown"><span>?</span>{{ reason }}</p>{% endfor %}
+        </div>
+        {% endif %}
+
+        <details>
+            <summary>Documents and official links</summary>
+            <p><strong>Documents checklist:</strong></p>
+            <ul class="document-checklist">
+                {% for document in scheme.documents.split(',') %}<li><label><input type="checkbox"> {{ document.strip() }}</label></li>{% endfor %}
+            </ul>
+            <div class="link-row">
+                <a href="{{ scheme.application_link }}" target="_blank" rel="noopener">Application portal</a>
+                <a href="{{ scheme.source_link }}" target="_blank" rel="noopener">Official source</a>
+                <a href="{{ url_for('scheme_detail', scheme_id=scheme.id) }}">View rule details</a>
+            </div>
+        </details>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

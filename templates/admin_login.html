@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Administrator login{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <form method="post">
+        <p class="eyebrow">Restricted area</p>
+        <h1>Administrator login</h1>
+        <label>Username
+            <input type="text" name="username" autocomplete="username" required>
+        </label>
+        <label>Password
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary-button" type="submit">Sign in</button>
+    </form>
+</section>
+{% endblock %}

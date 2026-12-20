@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Check scholarship eligibility{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Student financial support</p>
+        <h1>Find schemes that fit your profile</h1>
+        <p>Enter your details once and receive clear eligibility results from the stored official rules.</p>
+    </div>
+</section>
+
+<section class="form-shell">
+    <form action="{{ url_for('check') }}" method="post" novalidate>
+        <div class="section-heading">
+            <span>01</span>
+            <div>
+                <h2>Your study details</h2>
+                <p>Fields marked * are required.</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <label>Course level *
+                <select name="course_level" required>
+                    <option value="">Select course level</option>
+                    {% for value, label in [('degree','Degree'),('diploma','Diploma'),('post_matric','Post-matric course'),('other','Other')] %}
+                    <option value="{{ value }}" {% if profile and profile.course_level == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                {% if errors and errors.course_level %}<small class="field-error">{{ errors.course_level }}</small>{% endif %}
+            </label>
+
+            <label>Course mode *
+                <select name="course_mode" required>
+                    <option value="">Select mode</option>
+                    {% for value, label in [('regular','Regular'),('lateral','Lateral entry'),('distance','Distance')] %}
+                    <option value="{{ value }}" {% if profile and profile.course_mode == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                {% if errors and errors.course_mode %}<small class="field-error">{{ errors.course_mode }}</small>{% endif %}
+            </label>
+
+            <label>Admission year *
+                <select name="admission_year" required>
+                    <option value="">Select admission year</option>
+                    {% for value, label in [('first','First year'),('second','Second year'),('second_lateral','Second year by lateral entry'),('third','Third year'),('later','Fourth year or later')] %}
+                    <option value="{{ value }}" {% if profile and profile.admission_year == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                {% if errors and errors.admission_year %}<small class="field-error">{{ errors.admission_year }}</small>{% endif %}
+            </label>
+
+            <label>Gender *
+                <select name="gender" required>
+                    <option value="">Select gender</option>
+                    {% for value, label in [('female','Female'),('male','Male'),('other','Other')] %}
+                    <option value="{{ value }}" {% if profile and profile.gender == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                {% if errors and errors.gender %}<small class="field-error">{{ errors.gender }}</small>{% endif %}
+            </label>
+
+            <label>Social category
+                <select name="category">
+                    <option value="">Select category</option>
+                    {% for value, label in [('general','General'),('1','Karnataka Category 1'),('2A','Karnataka 2A'),('3A','Karnataka 3A'),('3B','Karnataka 3B'),('SC','Scheduled Caste'),('ST','Scheduled Tribe')] %}
+                    <option value="{{ value }}" {% if profile and profile.category == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>State of domicile *
+                <select name="domicile" required>
+                    <option value="">Select domicile</option>
+                    <option value="karnataka" {% if profile and profile.domicile == 'karnataka' %}selected{% endif %}>Karnataka</option>
+                    <option value="other" {% if profile and profile.domicile == 'other' %}selected{% endif %}>Another state</option>
+                </select>
+                {% if errors and errors.domicile %}<small class="field-error">{{ errors.domicile }}</small>{% endif %}
+            </label>
+        </div>
+
+        <div class="section-heading">
+            <span>02</span>
+            <div>
+                <h2>Eligibility details</h2>
+                <p>Leave unknown values blank when you are unsure.</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <label>Annual family income (₹)
+                <input type="number" name="family_income" min="0" step="1000" value="{{ profile.family_income if profile else '' }}" placeholder="For example, 300000">
+                {% if errors and errors.family_income %}<small class="field-error">{{ errors.family_income }}</small>{% endif %}
+            </label>
+
+            <label>Class XII percentile
+                <input type="number" name="percentile_12" min="0" max="100" step="0.01" value="{{ profile.percentile_12 if profile else '' }}" placeholder="0 to 100">
+                {% if errors and errors.percentile_12 %}<small class="field-error">{{ errors.percentile_12 }}</small>{% endif %}
+            </label>
+
+            <label>Disability percentage
+                <input type="number" name="disability" min="0" max="100" step="1" value="{{ profile.disability if profile else '' }}" placeholder="0 if not applicable">
+                {% if errors and errors.disability %}<small class="field-error">{{ errors.disability }}</small>{% endif %}
+            </label>
+
+            <label>Girls in family already using this scheme
+                <input type="number" name="girls_in_family" min="0" step="1" value="{{ profile.girls_in_family if profile else '' }}" placeholder="0">
+                {% if errors and errors.girls_in_family %}<small class="field-error">{{ errors.girls_in_family }}</small>{% endif %}
+            </label>
+
+            <label>Other scholarship or fee reimbursement *
+                <select name="other_scholarship" required>
+                    <option value="">Select one</option>
+                    <option value="no" {% if profile and profile.other_scholarship == 'no' %}selected{% endif %}>No</option>
+                    <option value="yes" {% if profile and profile.other_scholarship == 'yes' %}selected{% endif %}>Yes</option>
+                </select>
+                {% if errors and errors.other_scholarship %}<small class="field-error">{{ errors.other_scholarship }}</small>{% endif %}
+            </label>
+        </div>
+
+        <button class="primary-button" type="submit">Check eligibility <span aria-hidden="true">→</span></button>
+        <p class="privacy-note">Your profile is checked for this request only and is not stored.</p>
+    </form>
+</section>
+{% endblock %}
