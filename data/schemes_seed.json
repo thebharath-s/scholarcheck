@@ -1,0 +1,81 @@
+[
+  {
+    "name": "PM-USP Central Sector Scholarship",
+    "provider": "Ministry of Education",
+    "benefit": "₹12,000 per year for first three years; ₹20,000 in year four and five",
+    "documents": "Income certificate, Class XII marks, bank details, Aadhaar, admission proof",
+    "application_link": "https://scholarships.gov.in",
+    "source_link": "https://www.education.gov.in/node/21262",
+    "last_verified": "2026-12-14",
+    "deadline": "2027-03-31",
+    "rules": [
+      {"field":"percentile_12","operator":"gt","value":"80","description":"Class XII percentile must be above 80"},
+      {"field":"family_income","operator":"lte","value":"450000","description":"Annual family income must not exceed ₹4.5 lakh"},
+      {"field":"course_mode","operator":"eq","value":"regular","description":"Course must be in regular mode"},
+      {"field":"other_scholarship","operator":"eq","value":"no","description":"No other scholarship or fee reimbursement"}
+    ]
+  },
+  {
+    "name": "AICTE Pragati Scholarship",
+    "provider": "AICTE",
+    "benefit": "₹50,000 per year",
+    "documents": "Income certificate, Aadhaar, admission proof, caste/category certificate if applicable",
+    "application_link": "https://scholarships.gov.in",
+    "source_link": "https://www.aicte-india.org/schemes/students-development-schemes/Pragati",
+    "last_verified": "2026-12-14",
+    "deadline": "2027-04-30",
+    "rules": [
+      {"field":"gender","operator":"eq","value":"female","description":"Student must be female"},
+      {"field":"course_level","operator":"in","value":"degree,diploma","description":"Course must be a degree or diploma approved by AICTE"},
+      {"field":"family_income","operator":"lt","value":"800000","description":"Annual family income must be below ₹8 lakh"},
+      {"field":"admission_year","operator":"in","value":"first,second_lateral","description":"Applicable to first year or second year by lateral entry"}
+    ]
+  },
+  {
+    "name": "AICTE Saksham Scholarship",
+    "provider": "AICTE",
+    "benefit": "₹50,000 per year",
+    "documents": "Disability certificate, income certificate, Aadhaar, admission proof",
+    "application_link": "https://scholarships.gov.in",
+    "source_link": "https://www.aicte-india.org/sites/default/files/Saksham%20Scheme%20Guidelines.pdf",
+    "last_verified": "2026-12-14",
+    "deadline": "2027-04-30",
+    "rules": [
+      {"field":"disability","operator":"gte","value":"40","description":"Disability percentage must be at least 40%"},
+      {"field":"course_level","operator":"in","value":"degree,diploma","description":"Course must be a degree or diploma approved by AICTE"},
+      {"field":"family_income","operator":"lte","value":"800000","description":"Annual family income must not exceed ₹8 lakh"}
+    ]
+  },
+  {
+    "name": "Karnataka SC/ST Post-Matric Scholarship",
+    "provider": "Government of Karnataka",
+    "benefit": "As per department rules",
+    "documents": "Caste certificate, income certificate, domicile certificate, bank details, admission proof",
+    "application_link": "https://ssp.karnataka.gov.in",
+    "source_link": "https://ssp.karnataka.gov.in",
+    "last_verified": "2026-12-14",
+    "deadline": "2027-03-31",
+    "rules": [
+      {"field":"domicile","operator":"eq","value":"karnataka","description":"Student must have Karnataka domicile"},
+      {"field":"category","operator":"in","value":"SC,ST","description":"Social category must be SC or ST"},
+      {"field":"course_level","operator":"eq","value":"post_matric","description":"Course must be post-matric"},
+      {"field":"family_income","operator":"lte","value":"250000","description":"Annual family income must not exceed ₹2.5 lakh"}
+    ]
+  },
+  {
+    "name": "Karnataka OBC Post-Matric Scholarship",
+    "provider": "Government of Karnataka",
+    "benefit": "As per department rules",
+    "documents": "Category certificate, income certificate, domicile certificate, bank details, admission proof",
+    "application_link": "https://ssp.karnataka.gov.in",
+    "source_link": "https://ssp.karnataka.gov.in",
+    "last_verified": "2026-12-14",
+    "deadline": "2027-03-31",
+    "rules": [
+      {"field":"domicile","operator":"eq","value":"karnataka","description":"Student must have Karnataka domicile"},
+      {"field":"category","operator":"in","value":"1,2A,3A,3B","description":"Social category must be Karnataka OBC Category 1, 2A, 3A or 3B"},
+      {"field":"course_level","operator":"eq","value":"post_matric","description":"Course must be post-matric"},
+      {"field":"family_income","operator":"lte","value":"250000","description":"Annual family income must meet the category limit"}
+    ]
+  }
+]

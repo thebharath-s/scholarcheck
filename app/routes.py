@@ -1,7 +1,9 @@
 from flask import abort, flash, redirect, render_template, request, session, url_for
 
+from .auth import ensure_admin, verify_admin
 from .database import get_db
 from .engine import evaluate_profile
+from .validation import validate_profile
 
 
 def register_routes(app):
@@ -42,7 +44,8 @@ def register_routes(app):
         if request.method == "POST":
             username = request.form.get("username", "").strip()
             password = request.form.get("password", "")
-            if username == "admin" and password == app.config.get("ADMIN_PASSWORD", "admin123"):
+            ensure_admin("admin", app.config.get("ADMIN_PASSWORD", "admin123"))
+            if verify_admin(username, password):
                 session["admin"] = True
                 return redirect(url_for("admin_dashboard"))
             flash("Invalid administrator credentials", "error")
@@ -151,25 +154,3 @@ def collect_profile(form):
         "other_scholarship": form.get("other_scholarship", "").strip(),
     }
 
-
-def validate_profile(profile):
-    errors = {}
-    for field in ("course_level", "course_mode", "admission_year", "gender", "domicile", "other_scholarship"):
-        if not profile[field]:
-            errors[field] = "Please complete this field."
-
-    for field in ("family_income", "percentile_12", "disability", "girls_in_family"):
-        value = profile[field]
-        if value:
-            try:
-                number = float(value)
-            except ValueError:
-                errors[field] = "Enter a valid number."
-                continue
-
-            if number < 0:
-                errors[field] = "Value cannot be negative."
-            if field in ("percentile_12", "disability") and number > 100:
-                errors[field] = "Value must be between 0 and 100."
-
-    return errors

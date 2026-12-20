@@ -3,11 +3,7 @@ from flask import Flask, request
 
 
 def create_app(test_config=None):
-    app = Flask(
-        __name__,
-        template_folder="../templates",
-        static_folder="../static",
-    )
+    app = Flask(__name__)
     app.config.from_mapping(
         SECRET_KEY=os.getenv("SECRET_KEY", "development-only-key"),
         ADMIN_PASSWORD=os.getenv("ADMIN_PASSWORD", "admin123"),
