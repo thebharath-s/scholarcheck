@@ -38,10 +38,10 @@
             </div>
             <span class="state {{ 'active' if scheme.active else 'inactive' }}">{{ 'Active' if scheme.active else 'Inactive' }}</span>
             <div class="admin-actions">
-                <a class="text-button" href="{{ url_for('edit_scheme', scheme_id=scheme.id) }}">Edit rules</a>
+                <a class="text-button edit-button" href="{{ url_for('edit_scheme', scheme_id=scheme.id) }}">Edit rules</a>
                 <form method="post" action="{{ url_for('toggle_scheme', scheme_id=scheme.id) }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button class="text-button" type="submit">{{ 'Deactivate' if scheme.active else 'Activate' }}</button>
+                    <button class="text-button {{ 'deactivate-button' if scheme.active else 'activate-button' }}" type="submit">{{ 'Deactivate' if scheme.active else 'Activate' }}</button>
                 </form>
             </div>
         </div>
